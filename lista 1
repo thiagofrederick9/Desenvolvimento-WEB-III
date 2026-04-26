@@ -1,0 +1,46 @@
+package com.exemplo.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.Enumeration;
+
+@RestController
+public class WebController {
+
+    // Questão 1: Olá Mundo
+    @GetMapping("/")
+    public String olaMundo() {
+        return "Olá mundo";
+    }
+
+    // Questão 2.a: Detalhes da Requisição
+    @GetMapping("/requisicao")
+    public String requisicao(HttpServletRequest request) {
+        return String.format(
+            "Método: %s <br> URI do Pedido: %s <br> Protocolo: %s",
+            request.getMethod(),
+            request.getRequestURI(),
+            request.getProtocol()
+        );
+    }
+
+    // Questão 2.b: Cabeçalhos
+    @GetMapping("/cabecalhos")
+    public String cabecalhos(HttpServletRequest request) {
+        return String.format(
+            "Host: %s <br> User-Agent: %s <br> Accept-Encoding: %s <br> Accept-Language: %s",
+            request.getHeader("host"),
+            request.getHeader("user-agent"),
+            request.getHeader("accept-encoding"),
+            request.getHeader("accept-language")
+        );
+    }
+
+    // Questão 2.c: Saudação Personalizada
+    @GetMapping("/saudacao")
+    public String saudacao(@RequestParam(value = "nome", defaultValue = "Visitante") String nome) {
+        return "Olá, " + nome + "!";
+    }
+}
