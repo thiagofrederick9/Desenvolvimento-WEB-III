@@ -1,0 +1,73 @@
+1. Principais Protocolos da Web
+A comunicação na web depende de uma "pilha" de protocolos que trabalham juntos:
+
+IP (Internet Protocol): Responsável por endereçar e rotear os pacotes de dados para que eles cheguem ao destino correto (o endereço IP).
+
+TCP (Transmission Control Protocol): Garante que os dados cheguem na ordem correta e sem erros. Ele estabelece a conexão antes de enviar os dados.
+
+HTTP/HTTPS (Hypertext Transfer Protocol): A "língua" da web. Define como as mensagens são formatadas e transmitidas para carregar sites e APIs. O HTTPS é a versão segura (criptografada).
+
+DNS (Domain Name System): O "catálogo telefônico" da internet. Traduz nomes (como google.com) em endereços IP numéricos.
+
+2. Arquitetura Cliente x Servidor
+Imagine um restaurante:
+
+Cliente: É o seu navegador (Chrome, Safari). Ele faz um pedido (Requisição).
+
+Servidor: É o computador remoto que guarda o site. Ele recebe o pedido, processa e entrega o "prato" (Resposta).
+
+Nessa arquitetura, o servidor fica passivo, esperando por solicitações. A comunicação é sempre um par: para cada Requisição enviada pelo cliente, o servidor devolve uma Resposta.
+
+3. O Papel do HTTP
+O HTTP atua como o mensageiro padronizado. Ele define as regras do que deve conter no "envelope" da mensagem para que tanto o cliente quanto o servidor se entendam, independentemente de estarem usando sistemas operacionais ou linguagens de programação diferentes.
+
+4. Padrões de Requisição e Resposta
+a) Métodos de Requisição (Verbos)
+GET: Utilizado para buscar ou recuperar dados do servidor (ex: carregar uma página).
+
+POST: Utilizado para enviar dados novos (ex: preencher um formulário de cadastro).
+
+DELETE: Utilizado para remover um recurso específico do servidor.
+
+b) Status de Respostas (Códigos)
+200 OK: A requisição foi bem-sucedida.
+
+404 Not Found: O servidor não encontrou o recurso solicitado (URL errada).
+
+500 Internal Server Error: Ocorreu um erro genérico no servidor ao processar a requisição.
+
+5. Estratégias para "Empurrar" (Push) Informações
+Como o HTTP padrão é "o cliente pede, o servidor responde", para simular o servidor enviando dados sozinhos, usamos:
+
+Polling: O cliente pergunta ao servidor de 5 em 5 segundos: "Tem algo novo?".
+
+WebSockets: Cria um "tubo" aberto entre os dois; por ali, o servidor pode enviar dados a qualquer momento sem o cliente pedir.
+
+Server-Sent Events (SSE): Uma conexão unidirecional onde o servidor mantém o canal aberto para enviar atualizações constantes.
+
+6. O Fluxo no Spring MVC (O DispatcherServlet)
+O segredo do Spring MVC chama-se DispatcherServlet. Ele funciona como um "maestro" ou uma recepção central:
+
+A requisição chega no servidor e o DispatcherServlet a intercepta.
+
+Ele consulta o Handler Mapping para saber: "Quem cuida da URL /produtos?".
+
+O Handler Mapping responde: "É o método listar() da classe ProdutoController".
+
+O DispatcherServlet chama esse método, recebe o resultado e o envia de volta ao navegador como resposta.
+
+7. O que são Anotações em Java?
+Anotações são metadados. Elas não alteram o código logicamente, mas fornecem informações extras para o compilador ou para o framework.
+
+Papel moderno: Elas substituíram os antigos e gigantescos arquivos de configuração XML. Em vez de escrever em um arquivo separado que "a classe X é um controlador", você simplesmente coloca @RestController em cima da classe. Isso torna o código mais limpo e fácil de ler.
+
+8. Injeção de Dependências e Component Scan
+O Spring consegue gerenciar tudo sozinho através de dois processos:
+
+Component Scan (Varredura): Quando a aplicação inicia, o Spring "escaneia" todas as classes do projeto. Se ele encontra @Component, @Service ou @Repository, ele cria automaticamente uma instância (objeto) daquela classe e a guarda em um "balde" chamado Application Context.
+
+Injeção de Dependência: Se uma classe precisa de outra (ex: um Controller que precisa de um Service), o desenvolvedor usa @Autowired. O Spring olha no seu "balde" de objetos, encontra o objeto necessário e o "injeta" automaticamente no campo, sem que você precise dar um new Classe().
+
+Isso garante o baixo acoplamento, pois as classes não precisam saber como criar suas dependências, elas apenas as recebem prontas.
+
+Dessa forma, o Spring orquestra toda a fiação interna da aplicação baseada apenas nas "etiquetas" (anotações) que você colocou no código.
